@@ -79,6 +79,12 @@ Sustained Codex access would support both GPLv3 projects through more continuous
 
 We welcome consideration of both projects under the program's provision for projects that are important to their ecosystem but do not yet meet conventional popularity thresholds. Mountbound's early uptake and integration with another addon, together with Sage's public release history and regression suite, provide a practical basis for evaluating that contribution.
 
+### Immediate sustainability risk from changes to Codex access
+
+The maintainer reports that the changes to Codex access, usage allowances and effective development costs currently being rolled out are likely to make continued active development and maintenance of both projects financially and practically unsustainable at their present scope. This is not simply a request for greater convenience or faster development: without an affordable way to sustain the necessary engineering workload, the maintainer expects that development may have to be suspended or substantially curtailed. As an independent maintainer of free open-source software, the maintainer cannot realistically absorb the anticipated increase in ongoing tooling costs.
+
+Access through Codex for OSS could therefore make the difference between these projects continuing to receive fixes, compatibility updates and improvements, and active development becoming unviable. This is the maintainer's assessment of the impact of the rollout, not a claim that the projects have already ceased development or that future pricing and allowances are certain.
+
 ## 5. Verification and contact
 
 - [Mountbound project, licence and live download count](https://www.curseforge.com/wow/addons/proteus-mountbound)
