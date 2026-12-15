@@ -1,107 +1,57 @@
-# Codex for OSS — Please Read
+# Codex for OSS - Please Read
 
-**Prepared:** 15 December 2026
+**AJ, Proteus Development | 15 December 2026**
 
-**Maintainer:** [ajayrs1231313-dot](https://github.com/ajayrs1231313-dot) / [ProteusDevelopment](https://www.curseforge.com/members/proteusdevelopment/projects)
+I'm an independent developer maintaining two free, GPLv3 open-source projects. I've applied to [Codex for OSS](https://developers.openai.com/community/codex-for-oss), but the application only gave me the opportunity to link my GitHub work. My main development focus right now is actually a project distributed through CurseForge, and I want to make sure it gets considered as well.
 
-This statement documents two independently maintained community software projects, their use of OpenAI's development tools, and the practical impact that sustained Codex access could have on maintenance. It is supplementary information for the [Codex for Open Source program](https://developers.openai.com/community/codex-for-oss), not a claim of acceptance or a substitute for the formal application.
+I've built both projects with extensive help from Codex and ChatGPT. I would very much like to keep doing so, but the changes currently being rolled out to Codex access and usage allowances are putting that in doubt.
 
-## 1. Proteus Mountbound — GPLv3 open-source software
+## Proteus Mountbound
 
-Mountbound is a free, actively developed Lua addon for World of Warcraft: Forever. Its goal is to provide adaptive level 1–60 questing and navigation for both factions, with routes based on the player's actual progress rather than a fixed sequence.
+[Mountbound](https://www.curseforge.com/wow/addons/proteus-mountbound) is an adaptive levelling, questing and reputation addon for World of Warcraft: Forever. Rather than simply following a fixed guide, it works out where a player should go next based on their actual progress.
 
-**Public evidence (snapshot, 15 December 2026):**
+I've built my own hand-curated quest database and routing system, with support for both factions, class quests, dungeon runs, travel, reputation and racial mount progression. It has three levelling modes and a telemetry system that helps me improve the quality of the underlying game data through testing.
 
-| Item | Evidence |
-| --- | --- |
-| Distribution and downloadable source | [CurseForge project](https://www.curseforge.com/wow/addons/proteus-mountbound) |
-| Licence | [GNU General Public License v3](https://www.curseforge.com/wow/addons/proteus-mountbound/license) |
-| CurseForge project ID | 1835821 |
-| Downloads | 203 cumulative downloads within approximately 16 days of public listing |
-| Community engagement | [7 public comments](https://www.curseforge.com/wow/addons/proteus-mountbound/comments) |
-| Latest published version at this snapshot | [0.7.11 Open Beta, 11 December 2026](https://www.curseforge.com/wow/addons/proteus-mountbound/files/10206922) |
-| Public release history | [Versioned releases and changelogs](https://www.curseforge.com/wow/addons/proteus-mountbound/files) |
-| Independent ecosystem integration | [Shortest Path Forever](https://www.curseforge.com/wow/addons/shortest-path-forever) explicitly documents Mountbound guide-following support |
+The project is still in open beta, but things have started moving quite quickly.
 
-Downloads count distribution events, including updates; they are not a count of unique users. The project is young, and the figures are evidence of early adoption rather than large-scale market penetration. Shortest Path Forever is an independent project, not a claim that its users all use Mountbound.
+- **203 downloads in approximately 16 days**, with seven public comments as of 15 December.
+- **[Shortest Path Forever](https://www.curseforge.com/wow/addons/shortest-path-forever)**, an established navigation project with over 4.8 million reported downloads, has already implemented support for Mountbound alongside guides such as RestedXP, Guidelime and Dugi.
+- **[Everloot](https://everloot.app/)** and Proteus have agreed to work together. Carlos and his team have offered to feature Mountbound on their website, review our source code and help with Spanish localisation. I've accepted all three offers and supplied the builds and Spanish assets. We're also discussing sharing our independently collected quest and telemetry data under CC BY-SA.
+- **Seven additional languages** are in development. On 14 December, one localisation audit checkpoint covered 1,192 source records and 8,344 translations.
 
-### Growing momentum and ecosystem relationships
+I'm particularly proud of the relationships we're building with other developers. Mountbound has only been publicly available for a little over two weeks, yet we're already working with established projects in the community. I want to build on that.
 
-Mountbound is at a formative stage of adoption, not a stagnant or abandoned project. Within approximately 16 days of its public listing, it had reached 203 cumulative downloads, attracted public feedback, and secured documented compatibility with an established independent navigation addon. These are modest absolute numbers, but significant milestones for a newly released, independently maintained beta.
+There is still plenty to do: improving the quest database, testing class-specific routes, refining navigation, reviewing translations and responding to player feedback. This is exactly the stage at which consistent development matters.
 
-- **Established third-party integration:** [Shortest Path Forever](https://www.curseforge.com/wow/addons/shortest-path-forever), a project with a reported cumulative download count in excess of 4.8 million, explicitly lists Mountbound among its supported guides alongside established names such as RestedXP, Guidelime and Dugi. This is evidence of recognition by a substantially larger project, not a claim that its download count represents Mountbound users or a formal endorsement.
-- **Agreed collaboration with Everloot:** Proteus Mountbound and [Everloot](https://everloot.app/) have agreed to collaborate. Everloot has offered, and Proteus has accepted, three concrete commitments: featuring Mountbound in Everloot's community addon directory, reviewing Mountbound's source code, and reviewing its Spanish localisation with Everloot's Puerto Rico-based team. Spanish assets and release builds have already been supplied; listing artwork and description are being prepared. Both maintainers have also expressed interest in sharing independently collected quest and telemetry data, with Proteus offering CC BY-SA-compatible licensing where it holds the necessary rights and flexible export formats. The details of data exchange and verification remain to be finalised. This is an agreed developer collaboration already under way, not merely speculative outreach.
-- **Broader community reach:** The maintainer has undertaken creator and developer outreach and is working on seven additional language localisations, with the aim of making Mountbound accessible beyond its initial English-speaking audience. Outreach is not counted as endorsement.
+[Project and downloads](https://www.curseforge.com/wow/addons/proteus-mountbound) | [GPLv3 licence](https://www.curseforge.com/wow/addons/proteus-mountbound/license) | [Release history](https://www.curseforge.com/wow/addons/proteus-mountbound/files) | [Community feedback](https://www.curseforge.com/wow/addons/proteus-mountbound/comments)
 
-The timing of the Codex access changes is particularly consequential. Mountbound has begun to gain community traction and establish relationships with other developers precisely when continuity of maintenance, compatibility testing and responsive development matters most. Support through Codex for OSS would help preserve this emerging momentum, rather than merely subsidise an already established project. Without sustainable development access, there is a material risk that progress and these opportunities for collaboration will be interrupted before the project has had a reasonable chance to mature.
+## New Eden Sage
 
-### Technical scope
+[New Eden Sage](https://github.com/ajayrs1231313-dot/New-Eden-Sage) is a desktop companion for EVE Online. It's a substantial TypeScript/Electron application covering character management, skill planning, ship fittings, market analysis, trade routes, industry and AI-accessible tooling.
 
-- Adaptive quest routing, prerequisite tracking, faction reputation and mount progression.
-- Speed, balanced and lore-oriented levelling modes.
-- Class-specific quest handling, dungeon eligibility, quest pickups and route resumption.
-- Integration with independent navigation software, including multi-modal in-game travel.
-- Gameplay telemetry and player-led testing to identify routing and data defects.
-- Internationalisation and ongoing linguistic quality assurance across seven additional languages.
+Sage has its own automated release infrastructure and a substantial regression test suite. As recently as today, I worked with ChatGPT through my own local MCP development tools to fix persistent cache recovery, add regression tests, build the Windows installer and publish [v1.1.41](https://github.com/ajayrs1231313-dot/New-Eden-Sage/releases/tag/v1.1.41). The production build and all 141 standalone regression test files passed.
 
-### Current maintenance priorities
+That's a fairly typical example of how I use OpenAI's tools in practice.
 
-- Improve the accuracy of quest prerequisites, objective locations and route selection through live testing.
-- Expand regression coverage for class-specific progression and travel edge cases.
-- Audit and correct localisation records without changing identifiers or established NPC names.
-- Respond to community reports, maintain compatibility with upstream navigation releases, and publish tested updates.
+[Source code](https://github.com/ajayrs1231313-dot/New-Eden-Sage) | [GPLv3 licence](LICENSE) | [Releases](https://github.com/ajayrs1231313-dot/New-Eden-Sage/releases) | [Latest stability patch](https://github.com/ajayrs1231313-dot/New-Eden-Sage/commit/78708952ae56ba033b4dc070113ba0090b4c2db3) | [Regression tests](tests/page-state-persistence.test.cjs)
 
-An in-progress localisation checkpoint reported by the maintainer on 14 December contains 1,192 source records and 8,344 translations across seven languages. This describes development work in progress, not a claim that the entire translation package has been audited or released.
+## Why I'm applying
 
-## 2. New Eden Sage — GPLv3 open-source software
+Codex and ChatGPT have become an integral part of how I develop software. I use them for architecture, implementation, debugging, code review, database work, localisation, testing and releases. I've even built my own MCP infrastructure to integrate ChatGPT into my Windows development environment.
 
-[New Eden Sage](https://github.com/ajayrs1231313-dot/New-Eden-Sage) is a desktop companion for EVE Online, combining character data, fittings, market analysis, industrial planning, navigation and AI-accessible tooling.
+I make the engineering decisions, test the software and take responsibility for what I release. Working with these tools lets me accomplish far more as an independent developer than I could alone.
 
-Sage has a public GitHub repository and public releases. The project's original code is licensed under the [GNU General Public License version 3 only (GPL-3.0-only)](LICENSE). Third-party rights and licences remain unchanged. Sage's public GitHub history documents its engineering and release activity.
+I've been a genuine supporter of OpenAI and its development tools. Both projects are free and open source, and I want them to stay that way. Unfortunately, as things stand, I don't believe I can afford to sustain the amount of development these projects require under the changes currently being rolled out. Without support, I will most likely have to substantially reduce development or stop altogether.
 
-### Recent independently inspectable engineering evidence
+The timing is particularly difficult. Mountbound is gaining momentum, we've secured integration with a major project, we've agreed to collaborate with another development team, and people are beginning to use the software. I would hate to lose all of that progress just as things are taking off.
 
-On 15 December 2026, ChatGPT assisted with a focused Sage stability update using the maintainer's local Windows development environment and GitHub publishing workflow.
+I appreciate that neither project has the adoption figures of some of the larger applicants. But I hope the programme can also help promising projects reach that point, rather than only supporting projects that have already got there.
 
-- [Release v1.1.41](https://github.com/ajayrs1231313-dot/New-Eden-Sage/releases/tag/v1.1.41)
-- [Source commit](https://github.com/ajayrs1231313-dot/New-Eden-Sage/commit/78708952ae56ba033b4dc070113ba0090b4c2db3)
-- [Persistence regression tests](tests/page-state-persistence.test.cjs)
+Codex for OSS would give me a chance to keep building, maintain both projects, honour the relationships we've established and continue giving something back to the communities that use our software. API credits would also help me build out automated testing and data quality checks.
 
-The update addressed incomplete cache files left by failed disk operations and corrupt entries crowding out valid recent cached results. It introduced fault-injection regression checks. The production build and all 141 standalone regression test files passed; the Windows installer and updater metadata were packaged, uploaded and verified. A fresh installation smoke test and new Linux/macOS installer builds were not verified in that session.
+Thank you for taking the time to consider my application.
 
-## 3. How Codex and ChatGPT are used
+**AJ**
+Proteus Development
 
-The maintainer uses Codex and ChatGPT extensively across both projects as an engineering collaboration workflow rather than simply for occasional code snippets. Work includes:
-
-- Implementation and debugging in existing Lua and TypeScript/Electron codebases.
-- Architecture discussions, planning, code review and iterative troubleshooting.
-- Quest database quality assurance, localisation and preservation of established data conventions.
-- Regression test development, build verification, release packaging and documentation.
-- Review of community feedback and compatibility requirements.
-
-The maintainer defines requirements, makes engineering decisions, tests real gameplay behaviour and directs releases. AI assistance accelerates this work but does not replace maintainer accountability.
-
-## 4. Why sustained OSS support would matter
-
-Mountbound is maintained by an independent developer and distributed free of charge. Its ongoing engineering requirements are substantial relative to its early community size. Development and verification frequently involve lengthy sessions and repeated repository-wide or data-wide checks.
-
-Sustained Codex access would support both GPLv3 projects through more continuous defect triage, localisation review, automated regression checks, compatibility maintenance and reliable release preparation. It would allow the maintainer to spend more time on substantive engineering and testing instead of working around usage interruptions. If API credits were available, the intended OSS use would be bounded quality-assurance and maintainer automation with human review before publication.
-
-We welcome consideration of both projects under the program's provision for projects that are important to their ecosystem but do not yet meet conventional popularity thresholds. Mountbound's early uptake and integration with another addon, together with Sage's public release history and regression suite, provide a practical basis for evaluating that contribution.
-
-### Immediate sustainability risk from changes to Codex access
-
-The maintainer reports that the changes to Codex access, usage allowances and effective development costs currently being rolled out are likely to make continued active development and maintenance of both projects financially and practically unsustainable at their present scope. This is not simply a request for greater convenience or faster development: without an affordable way to sustain the necessary engineering workload, the maintainer expects that development may have to be suspended or substantially curtailed. As an independent maintainer of free open-source software, the maintainer cannot realistically absorb the anticipated increase in ongoing tooling costs.
-
-Access through Codex for OSS could therefore make the difference between these projects continuing to receive fixes, compatibility updates and improvements, and active development becoming unviable. This is the maintainer's assessment of the impact of the rollout, not a claim that the projects have already ceased development or that future pricing and allowances are certain.
-
-## 5. Verification and contact
-
-- [Mountbound project, licence and live download count](https://www.curseforge.com/wow/addons/proteus-mountbound)
-- [Mountbound public release archive](https://www.curseforge.com/wow/addons/proteus-mountbound/files)
-- [ProteusDevelopment maintainer profile](https://www.curseforge.com/members/proteusdevelopment/projects)
-- [Shortest Path Forever integration documentation](https://www.curseforge.com/wow/addons/shortest-path-forever)
-- [Sage repository and maintainer profile](https://github.com/ajayrs1231313-dot/New-Eden-Sage)
-- [Sage release history](https://github.com/ajayrs1231313-dot/New-Eden-Sage/releases)
-
-The maintainer can be contacted through the public project profiles. Metrics are dated snapshots and may change. This statement does not imply endorsement by OpenAI, CCP, Blizzard or any other organisation.
+[GitHub profile](https://github.com/ajayrs1231313-dot) | [CurseForge profile](https://www.curseforge.com/members/proteusdevelopment/projects)
