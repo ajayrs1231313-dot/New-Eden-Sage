@@ -41,6 +41,12 @@ Codex and ChatGPT have become an integral part of how I develop software. I use 
 
 I make the engineering decisions, test the software and take responsibility for what I release. Working with these tools lets me accomplish far more as an independent developer than I could alone.
 
+These are passion projects. I'm not a big name in the open-source world, and I don't have a development team behind me, but I think what I've accomplished with Codex and ChatGPT is a good example of what AI can do in the hands of a committed solo developer.
+
+I'm not interested in churning out AI-generated software for the sake of it. I care about the quality of what I build. I test it, fix it, listen to feedback and work with other developers to make it better. The regression tests, regular releases and third-party integrations are tangible results of that approach.
+
+I believe there is something valuable here for OpenAI, too. These projects demonstrate that AI-assisted development can produce substantial, carefully maintained software that people actually want to use. I'd love for them to become examples of what your tools make possible for independent developers, not examples of what happens when those developers can no longer afford to use them.
+
 I've been a genuine supporter of OpenAI and its development tools. Both projects are free and open source, and I want them to stay that way. Unfortunately, as things stand, I don't believe I can afford to sustain the amount of development these projects require under the changes currently being rolled out. Without support, I will most likely have to substantially reduce development or stop altogether.
 
 The timing is particularly difficult. Mountbound is gaining momentum, we've secured integration with a major project, we've agreed to collaborate with another development team, and people are beginning to use the software. I would hate to lose all of that progress just as things are taking off.
