@@ -49,6 +49,10 @@ I believe there is something valuable here for OpenAI, too. These projects demon
 
 I've been a loyal paying OpenAI customer across two accounts, including the one associated with my application and Ajayrs1231313@gmail.com. I've stuck with ChatGPT and Codex through some fairly turbulent product changes, even when switching to a competitor such as Anthropic would have been the easier option. Rather than walk away, I invested my own time in building custom MCP integrations to give the AI better access to my development environment and make it a more effective engineering partner.
 
+I'm also the father of a toddler. I spend my days looking after my little boy, and often spend up to ten hours developing at night. I have put an enormous amount of my own time into these projects because I believe in what this technology makes possible.
+
+The real value of AI for me is not that it lets me write software I couldn't otherwise write. It is that it lets me build software at a pace that would otherwise be incompatible with being a father. My ambition is to build something exceptional that could give my son a better future, without sacrificing his childhood in the process. That is why I care so much about quality, and why continued access to these tools matters so much to me.
+
 I'm not asking for preferential treatment because I've been a loyal customer. I simply hope that the commitment I've shown, both as a customer and as someone actively exploring what your technology can achieve, counts for something when you consider my application.
 
 Both projects are free and open source, and I want them to stay that way. Unfortunately, as things stand, I don't believe I can afford to sustain the amount of development these projects require under the changes currently being rolled out. Without support, I will most likely have to substantially reduce development or stop altogether.
