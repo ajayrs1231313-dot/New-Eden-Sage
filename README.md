@@ -4,7 +4,7 @@ New Eden Sage is a local-first Windows desktop companion for EVE Online. It keep
 
 ## AI-assisted development and open-source work
 
-See [Codex for Open Source — maintainer and project statement](CODEX_FOR_OSS.md) for our use of OpenAI development tools, the separately maintained GPLv3 Proteus Mountbound project, public adoption evidence, and ongoing maintenance needs.
+See [Codex for OSS — Please Read](CODEX_FOR_OSS_PLEASE_READ.md) for our use of OpenAI development tools, the separately maintained GPLv3 Proteus Mountbound project, public adoption evidence, and ongoing maintenance needs.
 
 ## Download and install
 

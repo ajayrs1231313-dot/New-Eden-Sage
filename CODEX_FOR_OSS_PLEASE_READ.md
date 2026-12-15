@@ -1,4 +1,4 @@
-# Codex for Open Source — maintainer and project statement
+# Codex for OSS — Please Read
 
 **Prepared:** 15 December 2026
 
