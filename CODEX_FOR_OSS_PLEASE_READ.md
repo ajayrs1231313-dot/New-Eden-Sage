@@ -47,7 +47,7 @@ An in-progress localisation checkpoint reported by the maintainer on 14 December
 
 [New Eden Sage](https://github.com/ajayrs1231313-dot/New-Eden-Sage) is a desktop companion for EVE Online, combining character data, fittings, market analysis, industrial planning, navigation and AI-accessible tooling.
 
-Sage has a public GitHub repository and public releases. On 15 December 2026, the maintainer relicensed the project's original code from its former source-available licence to [GNU GPL version 3 only (GPL-3.0-only)](LICENSE). Third-party rights and licences remain unchanged. Sage and Mountbound are now both maintained as open-source projects; Sage's public GitHub history documents its engineering and release activity. The previous licensing status is disclosed for transparency.
+Sage has a public GitHub repository and public releases. The project's original code is licensed under the [GNU General Public License version 3 only (GPL-3.0-only)](LICENSE). Third-party rights and licences remain unchanged. Sage's public GitHub history documents its engineering and release activity.
 
 ### Recent independently inspectable engineering evidence
 
