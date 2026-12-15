@@ -2,6 +2,10 @@
 
 New Eden Sage is a local-first Windows desktop companion for EVE Online. It keeps ESI credentials on your PC and combines character intelligence, skills, fittings, public market data, trade-route analysis and portable data exports in one application.
 
+## AI-assisted development and open-source work
+
+See [Codex for Open Source — maintainer and project statement](CODEX_FOR_OSS.md) for our use of OpenAI development tools, the separately maintained GPLv3 Proteus Mountbound project, public adoption evidence, and ongoing maintenance needs.
+
 ## Download and install
 
 1. Open the repository's **Releases** page.
@@ -76,6 +80,6 @@ To publish an update, change the version in `package.json`, commit and push it, 
 
 ## License and EVE notice
 
-New Eden Sage is source-available under the [New Eden Sage Source-Available Licence](LICENSE). You may inspect the publicly available source code for review, evaluation, understanding, or auditing, but you may not modify, fork, redistribute, republish, incorporate, adapt, commercially or non-commercially exploit, or create derivative works from it except where the Licence expressly permits. Third-party components remain subject to their own licence terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Copyright (c) 2025–2026 New Eden Sage contributors. The project's original code is open source under the [GNU General Public License, version 3 only (GPL-3.0-only)](LICENSE). You may use, study, modify and redistribute it under the terms of that licence. Third-party components, game assets, data and trademarks remain subject to their respective rights and licences; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 EVE Online and all related logos and designs are the intellectual property of CCP hf. This project is an independent third-party application and is not affiliated with or endorsed by CCP hf.
