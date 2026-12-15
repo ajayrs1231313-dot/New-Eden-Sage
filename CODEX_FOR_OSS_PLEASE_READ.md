@@ -47,9 +47,9 @@ I'm not interested in churning out AI-generated software for the sake of it. I c
 
 I believe there is something valuable here for OpenAI, too. These projects demonstrate that AI-assisted development can produce substantial, carefully maintained software that people actually want to use. I'd love for them to become examples of what your tools make possible for independent developers, not examples of what happens when those developers can no longer afford to use them.
 
-I've been a loyal paying OpenAI customer across two accounts. I've stuck with ChatGPT and Codex through some fairly turbulent product changes, even when switching to a competitor such as Anthropic would have been the easier option. Rather than walk away, I invested my own time in building custom MCP integrations to give the AI better access to my development environment and make it a more effective engineering partner.
+I've been a loyal paying OpenAI customer across two accounts, including the one associated with my application and Ajayrs1231313@gmail.com. I've stuck with ChatGPT and Codex through some fairly turbulent product changes, even when switching to a competitor such as Anthropic would have been the easier option. Rather than walk away, I invested my own time in building custom MCP integrations to give the AI better access to my development environment and make it a more effective engineering partner.
 
-I'm not asking for preferential treatment because I've been a loyal customer. I simply hope that the commitment I've shown, both as a customer and as someone actively exploring what your technology can achieve, counts for something when you consider my application. I'm happy to provide both account details privately if helpful.
+I'm not asking for preferential treatment because I've been a loyal customer. I simply hope that the commitment I've shown, both as a customer and as someone actively exploring what your technology can achieve, counts for something when you consider my application.
 
 Both projects are free and open source, and I want them to stay that way. Unfortunately, as things stand, I don't believe I can afford to sustain the amount of development these projects require under the changes currently being rolled out. Without support, I will most likely have to substantially reduce development or stop altogether.
 
