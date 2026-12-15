@@ -23,27 +23,33 @@ export async function savePersistedResult(kind: string, key: unknown, value: unk
   await fs.mkdir(root, { recursive: true });
   const target = file(kind, key);
   const partial = `${target}.${process.pid}.${randomUUID()}.partial`;
-  await fs.writeFile(partial, await gzipAsync(Buffer.from(JSON.stringify(value), "utf8"), { level: 6 }));
   try {
-    await fs.rename(partial, target);
-  } catch (error) {
-    const code = (error as NodeJS.ErrnoException).code;
-    if (code !== "EEXIST" && code !== "EPERM" && code !== "EACCES") throw error;
-    const backup = `${target}.${process.pid}.${randomUUID()}.backup`;
-    let backedUp = false;
-    try {
-      await fs.rename(target, backup);
-      backedUp = true;
-    } catch (targetError) {
-      if ((targetError as NodeJS.ErrnoException).code !== "ENOENT") throw targetError;
-    }
+    await fs.writeFile(partial, await gzipAsync(Buffer.from(JSON.stringify(value), "utf8"), { level: 6 }));
     try {
       await fs.rename(partial, target);
-    } catch (replaceError) {
-      if (backedUp) await fs.rename(backup, target).catch(() => undefined);
-      throw replaceError;
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException).code;
+      if (code !== "EEXIST" && code !== "EPERM" && code !== "EACCES") throw error;
+      const backup = `${target}.${process.pid}.${randomUUID()}.backup`;
+      let backedUp = false;
+      try {
+        await fs.rename(target, backup);
+        backedUp = true;
+      } catch (targetError) {
+        if ((targetError as NodeJS.ErrnoException).code !== "ENOENT") throw targetError;
+      }
+      try {
+        await fs.rename(partial, target);
+      } catch (replaceError) {
+        if (backedUp) await fs.rename(backup, target).catch(() => undefined);
+        throw replaceError;
+      }
+      if (backedUp) await fs.rm(backup, { force: true }).catch(() => undefined);
     }
-    if (backedUp) await fs.rm(backup, { force: true }).catch(() => undefined);
+  } finally {
+    // A failed write/rename must not leave a partial cache file behind.
+    // Never remove the backup here: it may be the only surviving good copy.
+    await fs.rm(partial, { force: true }).catch(() => undefined);
   }
 }
 
@@ -58,7 +64,8 @@ export async function loadRecentPersistedResults<T>(kind: string, limit = 40): P
       try { return { target, mtimeMs: (await fs.stat(target)).mtimeMs }; } catch { return null; }
     }));
   const output: Array<{ value: T; path: string; mtimeMs: number }> = [];
-  for (const candidate of candidates.filter(Boolean).sort((a: any, b: any) => b.mtimeMs - a.mtimeMs).slice(0, Math.max(1, limit)) as Array<{ target: string; mtimeMs: number }>) {
+  for (const candidate of candidates.filter(Boolean).sort((a: any, b: any) => b.mtimeMs - a.mtimeMs) as Array<{ target: string; mtimeMs: number }>) {
+    if (output.length >= Math.max(1, limit)) break;
     try {
       const value = JSON.parse((await gunzipAsync(await fs.readFile(candidate.target))).toString("utf8")) as T;
       output.push({ value, path: candidate.target, mtimeMs: candidate.mtimeMs });

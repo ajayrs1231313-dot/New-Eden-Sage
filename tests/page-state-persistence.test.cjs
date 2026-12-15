@@ -17,7 +17,7 @@ const {
   pageStatePersistenceKey,
   saveLastKnownGoodPageState,
 } = require("../dist-electron/page-state-persistence.js");
-const { savePersistedResult } = require("../dist-electron/persistent-result-cache.js");
+const { savePersistedResult, loadPersistedResult, loadRecentPersistedResults } = require("../dist-electron/persistent-result-cache.js");
 
 function scope(id) {
   return { kind: "character", id };
@@ -140,6 +140,47 @@ async function rawEnvelope(moduleId, targetScope, payload, overrides = {}) {
     const corruptJsonScope = scope("corrupt-json");
     await fs.writeFile(cacheFile(moduleId, corruptJsonScope), await gzip(Buffer.from("{not-json", "utf8")));
     assert.equal(await loadLastKnownGoodPageState({ moduleId, scope: corruptJsonScope, validatePayload: validatorFor("corrupt-json") }), undefined, "corrupt JSON must be ignored");
+
+    // Simulate a write that creates a partial file then fails (e.g. disk full).
+    const cacheRoot = path.dirname(cacheFile(moduleId, alphaScope));
+    const originalWrite = fs.writeFile;
+    fs.writeFile = async (file, ...args) => {
+      if (String(file).endsWith(".partial")) {
+        await originalWrite(file, "incomplete");
+        throw Object.assign(new Error("simulated disk full"), { code: "ENOSPC" });
+      }
+      return originalWrite(file, ...args);
+    };
+    try {
+      await assert.rejects(savePersistedResult(PAGE_STATE_CACHE_KIND, pageStatePersistenceKey(moduleId, alphaScope), { broken: true }), { code: "ENOSPC" });
+    } finally {
+      fs.writeFile = originalWrite;
+    }
+    assert.equal((await fs.readdir(cacheRoot)).some(name => name.endsWith(".partial")), false, "failed writes must clean partial files");
+    assert.deepEqual((await loadLastKnownGoodPageState({ moduleId, scope: alphaScope, validatePayload: alphaValidator }))?.payload, zeroResult, "failed disk write must preserve LKG");
+
+    const originalRename = fs.rename;
+    fs.rename = async (from, to) => {
+      if (String(from).endsWith(".partial")) throw Object.assign(new Error("simulated rename failure"), { code: "EIO" });
+      return originalRename(from, to);
+    };
+    try {
+      await assert.rejects(savePersistedResult(PAGE_STATE_CACHE_KIND, pageStatePersistenceKey(moduleId, alphaScope), { broken: true }), { code: "EIO" });
+    } finally {
+      fs.rename = originalRename;
+    }
+    assert.equal((await fs.readdir(cacheRoot)).some(name => name.endsWith(".partial")), false, "failed renames must clean partial files");
+    assert.deepEqual((await loadLastKnownGoodPageState({ moduleId, scope: alphaScope, validatePayload: alphaValidator }))?.payload, zeroResult);
+
+    // Newer corrupt entries must not crowd out an older readable cache entry.
+    const recentKind = "test-recent";
+    await savePersistedResult(recentKind, "good", { good: true });
+    assert.deepEqual(await loadPersistedResult(recentKind, "good"), { good: true });
+    const corruptRecent = path.join(cacheRoot, recentKind + "-" + crypto.createHash("sha256").update(JSON.stringify("bad")).digest("hex") + ".json.gz");
+    await fs.writeFile(corruptRecent, "corrupt");
+    const future = new Date(Date.now() + 60000);
+    await fs.utimes(corruptRecent, future, future);
+    assert.deepEqual((await loadRecentPersistedResults(recentKind, 1)).map(row => row.value), [{ good: true }], "limit counts readable cache results, not corrupt candidates");
 
     console.log("Page-state persistence regression checks passed");
   } finally {
